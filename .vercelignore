@@ -1,0 +1,11 @@
+/vendor
+/node_modules
+/tests
+.env*
+/bootstrap/cache/*.php
+/storage/logs/*.log
+/storage/framework/views/*.php
+/storage/app/public
+/public/storage
+/database/*.sqlite
+/public/.htaccess

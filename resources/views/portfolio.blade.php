@@ -1,65 +1,49 @@
-<!--
-  ============================================================
-  CARA GANTI GAMBAR (semua placeholder bisa Anda isi sendiri):
-  1. Foto profil  -> cari komentar [GANTI: FOTO PROFIL]
-  2. Project Kos  -> cari komentar [GANTI: GAMBAR PROJECT 1]
-  3. Project Arsip-> cari komentar [GANTI: GAMBAR PROJECT 2]
-
-  Cara ganti: hapus <div class="ph-fill">...</div> di dalam slot,
-  lalu masukkan:  <img src="LINK_ATAU_PATH_GAMBAR" alt="deskripsi">
-  Contoh: <img src="foto-saya.jpg" alt="Rio Eko Saputro">
-  Gambar otomatis menyesuaikan ukuran slot (object-fit: cover).
-  ============================================================
--->
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+@php
+  $siteUrl = rtrim(config('app.url'), '/').'/';
+  $photoUrl = $profile->photoUrl();
+  $brand = mb_strtoupper(str_replace(' ', '_', $profile->fullName())).';';
+@endphp
 <!-- ============ SEO ============ -->
-<title>Rio Eko Saputro — Full-Stack Web Developer (Laravel & TALL Stack)</title>
-<meta name="description" content="Portfolio Rio Eko Saputro, Software Engineer di PT Norxel Teknologi Indonesia & Full-Stack Web Developer di Semarang. Spesialis Laravel, Filament, MySQL, dan TALL Stack.">
-<meta name="keywords" content="Rio Eko Saputro, Web Developer Semarang, Laravel Developer, Full-Stack Developer, Filament, TALL Stack, Fresh Graduate Teknik Informatika, Portfolio Programmer Indonesia">
-<meta name="author" content="Rio Eko Saputro">
+<title>{{ $profile->seo_title ?: $profile->fullName() }}</title>
+<meta name="description" content="{{ $profile->seo_description }}">
+<meta name="keywords" content="{{ $profile->seo_keywords }}">
+<meta name="author" content="{{ $profile->fullName() }}">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://rio-eko-saputro.vercel.app/">
+<link rel="canonical" href="{{ $siteUrl }}">
 <meta name="theme-color" content="#E5322A">
 
 <!-- ============ FAVICON ============ -->
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="shortcut icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="shortcut icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
 
 <!-- Open Graph (preview saat dibagikan di WhatsApp / LinkedIn / Facebook) -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://rio-eko-saputro.vercel.app/">
-<meta property="og:title" content="Rio Eko Saputro — Full-Stack Web Developer (Laravel & TALL Stack)">
-<meta property="og:description" content="Software Engineer di PT Norxel Teknologi Indonesia & Full-Stack Web Developer. Spesialis Laravel, Filament, MySQL. IPK 3.87.">
-<meta property="og:image" content="https://rio-eko-saputro.vercel.app/foto-rio.jpg">
-<meta property="og:image:alt" content="Foto Rio Eko Saputro">
+<meta property="og:url" content="{{ $siteUrl }}">
+<meta property="og:title" content="{{ $profile->seo_title ?: $profile->fullName() }}">
+<meta property="og:description" content="{{ $profile->seo_description }}">
+@if ($photoUrl)
+<meta property="og:image" content="{{ url($photoUrl) }}">
+<meta property="og:image:alt" content="Foto {{ $profile->fullName() }}">
+@endif
 <meta property="og:locale" content="id_ID">
 
 <!-- Twitter / X card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Rio Eko Saputro — Full-Stack Web Developer">
-<meta name="twitter:description" content="Fresh Graduate S1 Teknik Informatika & Full-Stack Web Developer. Laravel, Filament, MySQL. IPK 3.87.">
-<meta name="twitter:image" content="https://rio-eko-saputro.vercel.app/foto-rio.jpg">
+<meta name="twitter:title" content="{{ $profile->seo_title ?: $profile->fullName() }}">
+<meta name="twitter:description" content="{{ $profile->seo_description }}">
+@if ($photoUrl)
+<meta name="twitter:image" content="{{ url($photoUrl) }}">
+@endif
 
 <!-- Data terstruktur (Schema.org) — bantu Google paham ini halaman seorang Person -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Rio Eko Saputro",
-  "url": "https://rio-eko-saputro.vercel.app/",
-  "image": "https://rio-eko-saputro.vercel.app/foto-rio.jpg",
-  "jobTitle": "Full-Stack Web Developer",
-  "description": "Fresh Graduate S1 Teknik Informatika, Full-Stack Web Developer spesialis Laravel & TALL Stack.",
-  "address": { "@type": "PostalAddress", "addressLocality": "Semarang", "addressCountry": "ID" },
-  "knowsAbout": ["Laravel", "PHP", "MySQL", "Filament", "TALL Stack", "Alpine.js", "Livewire", "IoT"]
-}
-</script>
+<script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -313,6 +297,12 @@
   .cert-list li:last-child{border-bottom:none}
   .cert-list .k{font-family:var(--mono);font-size:11px;color:var(--grey);white-space:nowrap}
 
+  /* ---------- konten dari editor admin ---------- */
+  .rich ul,.rich ol{padding-left:20px;margin-bottom:18px}
+  .rich a{color:var(--red)}
+  .proj-link{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--red);text-decoration:none}
+  .proj-link:hover{text-decoration:underline}
+
   /* ---------- contact ---------- */
   .contact{background:var(--invert);color:var(--invert-text);border-radius:22px;padding:64px 40px;text-align:center;margin-top:30px}
   .contact .sec-title{color:var(--invert-text)}
@@ -363,13 +353,13 @@
 <div class="bg-grid"></div>
 
 <div class="statusbar">
-  <span><span class="dot"></span>ONLINE — SEDANG BEKERJA</span>
-  <span class="right" id="clock">SEMARANG, ID</span>
+  <span><span class="dot"></span>{{ $profile->status_text }}</span>
+  <span class="right" id="clock" data-location="{{ $profile->location }}">{{ $profile->location }}</span>
 </div>
 
 <nav>
   <div class="nav-inner">
-    <div class="brand" id="brandType" aria-label="RIO_EKO_SAPUTRO;"><span id="brandText"></span><span class="caret"></span></div>
+    <div class="brand" id="brandType" aria-label="{{ $brand }}" data-brand="{{ $brand }}" data-pause="{{ mb_strlen($profile->first_name) }}"><span id="brandText"></span><span class="caret"></span></div>
     <button class="theme-toggle" id="themeToggle" aria-label="Ganti mode gelap/terang" title="Ganti mode gelap/terang">
       <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M19.4 4.6l-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
       <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -390,13 +380,17 @@
 
   <!-- HERO -->
   <section class="hero" id="top">
-    <div class="hero-tag"><span class="ping">●</span> SOFTWARE ENGINEER @ PT NORXEL TEKNOLOGI INDONESIA · IPK 3.87</div>
+    @if ($profile->hero_tag)
+      <div class="hero-tag"><span class="ping">●</span> {{ $profile->hero_tag }}</div>
+    @endif
     <h1 class="hero-name">
-      <span class="scramble" data-text="RIO EKO">RIO EKO</span><br>
-      <span class="scramble line2" data-text="SAPUTRO">SAPUTRO</span>
+      <span class="scramble" data-text="{{ mb_strtoupper($profile->first_name) }}">{{ mb_strtoupper($profile->first_name) }}</span>
+      @if ($profile->last_name)
+        <br><span class="scramble line2" data-text="{{ mb_strtoupper($profile->last_name) }}">{{ mb_strtoupper($profile->last_name) }}</span>
+      @endif
     </h1>
-    <p class="hero-role">Full-Stack Web Developer — Laravel &amp; TALL Stack, dengan kaki di dunia IoT dan jaringan.</p>
-    <p class="hero-sub">Kini membangun dan mengembangkan Sistem Finance DEPOS di PT Norxel Teknologi Indonesia. Membiayai kuliah sendiri sambil ngoding. Hasil, bukan alasan.</p>
+    <p class="hero-role">{{ $profile->hero_role }}</p>
+    <p class="hero-sub">{{ $profile->hero_sub }}</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#projects">Lihat Proyek →</a>
       <a class="btn btn-ghost" href="#contact">Hubungi Saya</a>
@@ -407,20 +401,24 @@
   <!-- ABOUT -->
   <section id="about">
     <div class="eyebrow">SEC.01 — Tentang Saya</div>
-    <h2 class="sec-title reveal">Disiplin, mandiri,<br>berorientasi solusi.</h2>
+    <h2 class="sec-title reveal">{!! nl2br(e($profile->about_title)) !!}</h2>
     <div class="about-grid reveal">
-      <!-- [GANTI: FOTO PROFIL] -->
       <div class="photo-slot">
-        <img src="foto-rio.jpg" alt="Rio Eko Saputro">
+        @if ($photoUrl)
+          <img src="{{ $photoUrl }}" alt="{{ $profile->fullName() }}">
+        @else
+          <div class="ph-fill">FOTO PROFIL</div>
+        @endif
       </div>
       <div class="about-body">
-        <p>Saya seorang <strong>Software Engineer di PT Norxel Teknologi Indonesia</strong>, lulusan S1 Teknik Informatika dengan spesialisasi pengembangan web menggunakan <strong>PHP Laravel</strong> dan <strong>MySQL</strong>. Saat ini membangun dan mengembangkan <strong>Sistem Finance DEPOS</strong>, serta berpengalaman dengan sistem manajemen dan pengarsipan digital memakai TALL Stack (Tailwind, Alpine.js, Laravel, Livewire) dan Filament.</p>
-        <p>Terampil merancang basis data, mengintegrasikan sistem IoT, dan memahami infrastruktur jaringan. Etos kerja saya terbukti: <strong>membiayai seluruh studi secara mandiri</strong> lewat pekerjaan paruh waktu sebagai mitra transportasi online, sambil mempertahankan IPK 3.87.</p>
-        <div class="stat-row">
-          <div class="stat"><div class="num">3.87</div><div class="lbl">IPK / 4.00</div></div>
-          <div class="stat"><div class="num">4</div><div class="lbl">Pengalaman Kerja</div></div>
-          <div class="stat"><div class="num">SINTA&nbsp;4</div><div class="lbl">Publikasi Ilmiah</div></div>
-        </div>
+        <div class="rich">{!! str($profile->about_body)->sanitizeHtml() !!}</div>
+        @if ($profile->stats)
+          <div class="stat-row">
+            @foreach ($profile->stats as $stat)
+              <div class="stat"><div class="num">{{ $stat['number'] ?? '' }}</div><div class="lbl">{{ $stat['label'] ?? '' }}</div></div>
+            @endforeach
+          </div>
+        @endif
       </div>
     </div>
   </section>
@@ -428,105 +426,75 @@
   <!-- EXPERIENCE -->
   <section id="experience">
     <div class="eyebrow">SEC.02 — Pengalaman</div>
-    <h2 class="sec-title reveal">Jejak kerja.</h2>
+    <h2 class="sec-title reveal">{{ $profile->experience_title }}</h2>
     <div class="timeline reveal">
-      <div class="tl-item">
-        <div class="tl-when">MEI 2026 — SEKARANG</div>
-        <div class="tl-role">Software Engineer</div>
-        <div class="tl-org">PT Norxel Teknologi Indonesia — Semarang</div>
-        <ul class="tl-list">
-          <li>Membangun dan mengembangkan Sistem Finance DEPOS untuk meningkatkan efisiensi pencatatan riwayat pembayaran, penagihan vendor, dan operasional mesin secara real-time.</li>
-          <li>Mengembangkan menu Rekonsiliasi dengan fitur SLA Aging dan sistem pemantauan (monitoring) yang komprehensif.</li>
-          <li>Membangun modul Akuntansi dengan rekonsiliasi otomatis untuk mencocokkan dan memvalidasi beberapa jenis laporan Excel.</li>
-          <li>Mengintegrasikan sistem secara menyeluruh ke berbagai modul antar divisi (Finance AR/AP, Rekonsiliasi, Manajer, Akuntansi, Admin Projek) dengan solusi back-end berbasis ekosistem PHP.</li>
-        </ul>
-      </div>
-      <div class="tl-item">
-        <div class="tl-when">JAN 2022 — MEI 2026</div>
-        <div class="tl-role">Driver Partner (Self-Employed)</div>
-        <div class="tl-org">Gojek &amp; Grab — Semarang</div>
-        <ul class="tl-list">
-          <li>Mengelola waktu dan target harian secara mandiri untuk membiayai penuh operasional pendidikan tinggi.</li>
-          <li>Menjaga performa layanan di bawah tekanan target dan kondisi lapangan yang dinamis (grit tinggi).</li>
-          <li>Mengasah komunikasi interpersonal lewat interaksi harian dengan beragam profil pelanggan.</li>
-        </ul>
-      </div>
-      <div class="tl-item">
-        <div class="tl-when">AGU 2025 — SEP 2025</div>
-        <div class="tl-role">Web Developer Intern</div>
-        <div class="tl-org">Kejaksaan Negeri Sukoharjo (Project Research)</div>
-        <ul class="tl-list">
-          <li>Mengembangkan sistem digital archive dengan Laravel Filament untuk manajemen dokumen kantor kejaksaan.</li>
-          <li>Menganalisis kebutuhan data dan merancang database MySQL demi keamanan dan kemudahan akses arsip.</li>
-          <li>Berkolaborasi dengan staf internal dalam pengujian sistem agar sesuai SOP kantor.</li>
-        </ul>
-      </div>
-      <div class="tl-item">
-        <div class="tl-when">APR 2025 — JUN 2025</div>
-        <div class="tl-role">Web Developer Intern</div>
-        <div class="tl-org">PT. Arif Group Indonesia (Magang) — Jakarta</div>
-        <ul class="tl-list">
-          <li>Membangun website Company Profile dengan Laravel terintegrasi fitur CMS.</li>
-          <li>Mengimplementasikan UI/UX responsif dengan HTML, CSS, dan Bootstrap.</li>
-          <li>Mengoptimalkan performa load halaman dan efisiensi kueri database pada fitur CMS.</li>
-        </ul>
-      </div>
+      @foreach ($experiences as $experience)
+        <div class="tl-item">
+          <div class="tl-when">{{ $experience->period }}</div>
+          <div class="tl-role">{{ $experience->role }}</div>
+          <div class="tl-org">{{ $experience->organization }}</div>
+          <ul class="tl-list">
+            @foreach ($experience->highlights ?? [] as $highlight)
+              <li>{{ $highlight }}</li>
+            @endforeach
+          </ul>
+        </div>
+      @endforeach
     </div>
   </section>
 
   <!-- PROJECTS -->
   <section id="projects">
     <div class="eyebrow">SEC.03 — Proyek Unggulan</div>
-    <h2 class="sec-title reveal">Yang sudah dibangun.</h2>
+    <h2 class="sec-title reveal">{{ $profile->projects_title }}</h2>
     <div class="proj-grid reveal">
-      <article class="proj-card">
-        <!-- [GANTI: GAMBAR PROJECT 1] -->
-        <div class="proj-img">
-          <img src="kos.svg" alt="Web Manajemen Kos">
-        </div>
-        <div class="proj-body">
-          <div class="proj-year">2025 · TUGAS AKHIR</div>
-          <h3 class="proj-name">Web Manajemen Kos</h3>
-          <p class="proj-desc">Sistem manajemen pembayaran kos berbasis Laravel &amp; Filament, dibangun dengan metode Scrum. Hasil penelitiannya berhasil dipublikasikan ke artikel ilmiah.</p>
-          <div class="proj-tags"><span class="tag">Laravel</span><span class="tag">Filament</span><span class="tag">MySQL</span><span class="tag">Scrum</span></div>
-          <span class="badge">★ TERAKREDITASI SINTA 4</span>
-        </div>
-      </article>
-      <article class="proj-card">
-        <!-- [GANTI: GAMBAR PROJECT 2] -->
-        <div class="proj-img">
-          <img src="arsip.svg" alt="Web Arsip Kejaksaan Sukoharjo">
-        </div>
-        <div class="proj-body">
-          <div class="proj-year">2025 · RISET</div>
-          <h3 class="proj-name">Web Arsip Kejaksaan Sukoharjo</h3>
-          <p class="proj-desc">Platform pengarsipan digital untuk mengoptimalkan manajemen dokumen kantor kejaksaan, dengan perancangan database yang aman dan mudah diakses.</p>
-          <div class="proj-tags"><span class="tag">Laravel Filament</span><span class="tag">MySQL</span><span class="tag">Digital Archive</span></div>
-        </div>
-      </article>
+      @foreach ($projects as $project)
+        <article class="proj-card">
+          <div class="proj-img">
+            @if ($project->imageUrl())
+              <img src="{{ $project->imageUrl() }}" alt="{{ $project->name }}" loading="lazy">
+            @else
+              <div class="ph-fill">{{ $project->name }}</div>
+            @endif
+          </div>
+          <div class="proj-body">
+            <div class="proj-year">{{ $project->label }}</div>
+            <h3 class="proj-name">{{ $project->name }}</h3>
+            <p class="proj-desc">{{ $project->description }}</p>
+            @if ($project->tags)
+              <div class="proj-tags">
+                @foreach ($project->tags as $tag)
+                  <span class="tag">{{ $tag }}</span>
+                @endforeach
+              </div>
+            @endif
+            @if ($project->badge)
+              <span class="badge">{{ $project->badge }}</span>
+            @endif
+            @if ($project->url)
+              <div><a class="proj-link" href="{{ $project->url }}" target="_blank" rel="noopener">Lihat proyek →</a></div>
+            @endif
+          </div>
+        </article>
+      @endforeach
     </div>
   </section>
 
   <!-- SKILLS -->
   <section id="skills">
     <div class="eyebrow">SEC.04 — Keahlian</div>
-    <h2 class="sec-title reveal">Tools &amp; karakter.</h2>
+    <h2 class="sec-title reveal">{{ $profile->skills_title }}</h2>
     <div class="skills-grid reveal">
       <div>
-        <div class="skill"><div class="skill-top"><span>PHP — Laravel &amp; Filament</span><span class="lvl">Inti</span></div><div class="skill-track"><div class="skill-fill" data-w="92"></div></div></div>
-        <div class="skill"><div class="skill-top"><span>MySQL &amp; Perancangan Basis Data</span><span class="lvl">Inti</span></div><div class="skill-track"><div class="skill-fill" data-w="88"></div></div></div>
-        <div class="skill"><div class="skill-top"><span>TALL Stack (Tailwind · Alpine · Livewire)</span><span class="lvl">Mahir</span></div><div class="skill-track"><div class="skill-fill" data-w="85"></div></div></div>
-        <div class="skill"><div class="skill-top"><span>HTML / CSS / Bootstrap</span><span class="lvl">Mahir</span></div><div class="skill-track"><div class="skill-fill" data-w="86"></div></div></div>
-        <div class="skill"><div class="skill-top"><span>MicroPython — ESP32 (IoT)</span><span class="lvl">Menengah</span></div><div class="skill-track"><div class="skill-fill" data-w="70"></div></div></div>
-        <div class="skill"><div class="skill-top"><span>Cisco Networking — IP Routing</span><span class="lvl">Menengah</span></div><div class="skill-track"><div class="skill-fill" data-w="68"></div></div></div>
+        @foreach ($skills as $skill)
+          <div class="skill"><div class="skill-top"><span>{{ $skill->name }}</span><span class="lvl">{{ $skill->level }}</span></div><div class="skill-track"><div class="skill-fill" data-w="{{ $skill->percentage }}"></div></div></div>
+        @endforeach
       </div>
       <div>
         <ul class="soft-list">
-          <li><b>›</b> Manajemen Waktu</li>
-          <li><b>›</b> Problem Solving</li>
-          <li><b>›</b> Kemandirian Tinggi</li>
-          <li><b>›</b> Komunikasi Efektif</li>
-          <li><b>›</b> Kerjasama Tim</li>
+          @foreach ($profile->soft_skills ?? [] as $softSkill)
+            <li><b>›</b> {{ $softSkill }}</li>
+          @endforeach
         </ul>
       </div>
     </div>
@@ -535,25 +503,28 @@
   <!-- EDUCATION + CERTS -->
   <section id="education">
     <div class="eyebrow">SEC.05 — Pendidikan &amp; Sertifikasi</div>
-    <h2 class="sec-title reveal">Latar akademik.</h2>
+    <h2 class="sec-title reveal">{{ $profile->education_title }}</h2>
     <div class="edu-grid reveal">
-      <div class="panel">
-        <h3>Universitas Semarang</h3>
-        <div class="meta">FEB 2022 — FEB 2026 · SEMARANG, INDONESIA</div>
-        <div class="gpa">3.87<small> / 4.00</small></div>
-        <p style="margin-top:14px">Bachelor of Computer Science in Informatics Engineering.</p>
-        <p><strong>Studi relevan:</strong> Rekayasa Perangkat Lunak, Basis Data, Jaringan Komputer, Pemrograman Web.</p>
-        <p><strong>Tugas Akhir:</strong> Implementasi Metode Scrum pada Aplikasi Web Manajemen Pembayaran Kos berbasis Laravel &amp; Filament.</p>
-      </div>
-      <div class="panel">
-        <h3 style="margin-bottom:16px">Sertifikasi &amp; Pencapaian</h3>
-        <ul class="cert-list">
-          <li><span>Peneliti SINATTI (Nasional) — fokus IoT, Web, Mikrokontroler</span><span class="k">RISET</span></li>
-          <li><span>Cisco Certification — Routing IP &amp; infrastruktur jaringan</span><span class="k">CISCO</span></li>
-          <li><span>W3Schools Certification — HTML, CSS, Bootstrap</span><span class="k">WEB</span></li>
-          <li><span>TOEFL — kecakapan bahasa Inggris (Universitas Semarang)</span><span class="k">BAHASA</span></li>
-        </ul>
-      </div>
+      @foreach ($educations as $education)
+        <div class="panel">
+          <h3>{{ $education->institution }}</h3>
+          <div class="meta">{{ $education->period }}</div>
+          @if ($education->gpa)
+            <div class="gpa">{{ $education->gpa }}<small> / {{ $education->gpa_scale }}</small></div>
+          @endif
+          <div class="rich" style="margin-top:14px">{!! str($education->description)->sanitizeHtml() !!}</div>
+        </div>
+      @endforeach
+      @if ($certificates->isNotEmpty())
+        <div class="panel">
+          <h3 style="margin-bottom:16px">Sertifikasi &amp; Pencapaian</h3>
+          <ul class="cert-list">
+            @foreach ($certificates as $certificate)
+              <li><span>{{ $certificate->title }}</span><span class="k">{{ $certificate->category }}</span></li>
+            @endforeach
+          </ul>
+        </div>
+      @endif
     </div>
   </section>
 
@@ -561,11 +532,18 @@
   <section id="contact">
     <div class="contact reveal">
       <div class="eyebrow">SEC.06 — Kontak</div>
-      <h2 class="sec-title">Mari bekerja sama.</h2>
-      <p>Terbuka untuk peluang sebagai Web Developer. Hubungi saya lewat kanal di bawah.</p>
+      <h2 class="sec-title">{{ $profile->contact_title }}</h2>
+      <p>{{ $profile->contact_text }}</p>
       <div class="contact-links">
-        <a class="btn btn-primary" href="mailto:rioekosaputro01@gmail.com">✉ rioekosaputro01@gmail.com</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/rio-eko-saputro-612997350" target="_blank" rel="noopener">in LinkedIn</a>
+        @if ($profile->email)
+          <a class="btn btn-primary" href="mailto:{{ $profile->email }}">✉ {{ $profile->email }}</a>
+        @endif
+        @if ($profile->linkedin_url)
+          <a class="btn btn-ghost" href="{{ $profile->linkedin_url }}" target="_blank" rel="noopener">in LinkedIn</a>
+        @endif
+        @if ($profile->github_url)
+          <a class="btn btn-ghost" href="{{ $profile->github_url }}" target="_blank" rel="noopener">GitHub</a>
+        @endif
       </div>
     </div>
   </section>
@@ -573,7 +551,7 @@
 </main>
 
 <footer>
-  © 2026 RIO EKO SAPUTRO
+  {{ $profile->footer_text }}
 </footer>
 
 <script>
@@ -584,12 +562,16 @@
   (function(){
     var el = document.getElementById('brandText');
     if(!el) return;
-    var full = 'RIO_EKO_SAPUTRO;';
-    var pauseAt = 'RIO_EKO'.length;   // jeda setelah "RIO_EKO"
+    var full = el.parentNode.getAttribute('data-brand');
+    var pauseAt = Number(el.parentNode.getAttribute('data-pause'));   // jeda setelah nama depan
     function render(len){
-      var s = full.slice(0, len);
+      el.textContent = '';
       // warnai underscore & titik-koma merah seperti aksen brand/sintaks kode
-      el.innerHTML = s.replace(/[_;]/g, function(m){ return '<b>'+m+'</b>'; });
+      full.slice(0, len).split(/([_;])/).forEach(function(part){
+        var node = (part === '_' || part === ';') ? document.createElement('b') : document.createElement('span');
+        node.textContent = part;
+        el.appendChild(node);
+      });
     }
     if(reduce){ render(full.length); return; }
     var i = 0, dir = 1;
@@ -683,8 +665,9 @@
   /* live clock */
   function clk(){
     var d = new Date();
-    var t = d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',hour12:false});
-    document.getElementById('clock').textContent = 'SEMARANG, ID — ' + t + ' WIB';
+    var t = d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Jakarta'});
+    var clock = document.getElementById('clock');
+    clock.textContent = clock.getAttribute('data-location') + ' — ' + t + ' WIB';
   }
   clk(); setInterval(clk, 30000);
 })();
