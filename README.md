@@ -53,11 +53,20 @@ Pengaturan lain yang tidak rahasia sudah ada di `vercel.json`. Di **Settings →
 
 Urutannya:
 
-1. Push branch `cms` → Vercel membuat *Preview Deployment*.
+1. Perubahan yang perlu diuji: push ke branch selain `cms` (mis. `uji/nama-fitur`) → Vercel membuat *Preview Deployment*.
 2. Uji di URL preview: halaman utama, login `/admin`, ubah teks, **unggah foto**.
 3. Kalau semua beres, merge ke `main` → tampil di domain utama.
 
 Preview dan produksi memakai database yang sama, jadi perubahan lewat admin di preview ikut terlihat di produksi.
+
+### Hemat kuota storage Vercel
+
+Setiap deployment yang disimpan menambah pemakaian *Functions Storage*.
+
+- Branch `cms` tidak di-deploy (`git.deploymentEnabled`), supaya satu commit tidak dibangun dua kali.
+- Commit yang hanya mengubah `README.md`, `.github/`, atau `tests/` tidak dibangun (`ignoreCommand`).
+- File yang tidak dibutuhkan PHP saat berjalan tidak dimasukkan ke function (`excludeFiles`).
+- Atur **Settings → Build and Deployment → Deployment Retention Policy** sependek mungkin.
 
 ## Supaya Supabase tidak di-pause
 
