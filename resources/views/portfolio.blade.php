@@ -302,6 +302,10 @@
   .rich a{color:var(--red)}
   .proj-link{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--red);text-decoration:none}
   .proj-link:hover{text-decoration:underline}
+  /* proyek yang punya link: seluruh kartu bisa diklik, bukan hanya tulisannya */
+  .proj-card{position:relative}
+  .proj-link::after{content:"";position:absolute;inset:0}
+  .proj-card:focus-within{border-color:var(--red)}
 
   /* ---------- contact ---------- */
   .contact{background:var(--invert);color:var(--invert-text);border-radius:22px;padding:64px 40px;text-align:center;margin-top:30px}

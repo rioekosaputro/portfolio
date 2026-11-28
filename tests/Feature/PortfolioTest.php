@@ -49,6 +49,17 @@ class PortfolioTest extends TestCase
         $this->get('/')->assertOk();
     }
 
+    public function test_only_projects_with_url_get_a_link(): void
+    {
+        $this->get('/')->assertDontSee('Lihat proyek');
+
+        Project::query()->orderBy('sort_order')->first()->update(['url' => 'https://contoh.example']);
+
+        $response = $this->get('/')->assertSee('href="https://contoh.example"', false);
+
+        $this->assertSame(1, substr_count($response->getContent(), 'class="proj-link"'));
+    }
+
     public function test_rich_text_is_sanitized(): void
     {
         Profile::query()->first()->update(['about_body' => '<p>Halo</p><script>alert(1)</script>']);
