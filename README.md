@@ -59,6 +59,13 @@ Urutannya:
 
 Preview dan produksi memakai database yang sama, jadi perubahan lewat admin di preview ikut terlihat di produksi.
 
+## Supaya Supabase tidak di-pause
+
+[`.github/workflows/supabase-keep-alive.yml`](.github/workflows/supabase-keep-alive.yml) memanggil `/keep-alive` setiap hari, yang menulis ke database. Tidak perlu secret di GitHub.
+
+- Jadwal hanya berjalan dari branch `main`. Uji manual: tab **Actions → Supabase keep-alive → Run workflow**.
+- GitHub mematikan jadwal pada repository publik yang 60 hari tanpa aktivitas. Kalau menerima email soal itu, buka tab **Actions** lalu **Enable workflow**.
+
 ## Setelah ada perubahan struktur database
 
 Vercel tidak menjalankan migrasi. Jalankan sendiri:

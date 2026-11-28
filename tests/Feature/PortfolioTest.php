@@ -49,6 +49,16 @@ class PortfolioTest extends TestCase
         $this->get('/')->assertOk();
     }
 
+    public function test_keep_alive_writes_to_the_database_without_creating_a_session(): void
+    {
+        $this->get('/keep-alive')
+            ->assertOk()
+            ->assertJson(['status' => 'ok'])
+            ->assertCookieMissing(config('session.cookie'));
+
+        $this->assertDatabaseHas('cache', ['key' => config('cache.prefix').'keep-alive']);
+    }
+
     public function test_only_projects_with_url_get_a_link(): void
     {
         $this->get('/')->assertDontSee('Lihat proyek');

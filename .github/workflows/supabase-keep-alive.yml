@@ -1,0 +1,25 @@
+name: Supabase keep-alive
+
+# Supabase paket gratis mem-pause project yang database-nya tidak aktif sekitar 7 hari.
+# Job ini memanggil /keep-alive, yang menulis ke database.
+
+on:
+  schedule:
+    - cron: '17 1 * * *' # setiap hari 08.17 WIB (01.17 UTC)
+  workflow_dispatch: # bisa dijalankan manual dari tab Actions
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping website dan database
+        env:
+          URL: https://rio-eko-saputro.vercel.app/keep-alive
+        run: |
+          # job dianggap gagal (GitHub mengirim email) kalau website atau database bermasalah
+          response=$(curl --fail --silent --show-error --max-time 60 --retry 3 --retry-delay 30 --retry-all-errors "$URL")
+          echo "$response"
+          echo "$response" | grep -q '"status":"ok"'
