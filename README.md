@@ -2,7 +2,7 @@
 
 Website portofolio yang seluruh isinya (foto, teks, pengalaman, proyek, keahlian, pendidikan, sertifikat) bisa diedit dari `/admin`.
 
-- Produksi: https://rio-eko-saputro.vercel.app
+- Produksi: https://rioekosaputro.my.id
 - Hosting: Vercel (runtime komunitas `vercel-php`)
 - Database dan foto: Supabase (Postgres + Storage)
 

@@ -17,7 +17,7 @@ jobs:
     steps:
       - name: Ping website dan database
         env:
-          URL: https://rio-eko-saputro.vercel.app/keep-alive
+          URL: https://rioekosaputro.my.id/keep-alive
         run: |
           # job dianggap gagal (GitHub mengirim email) kalau website atau database bermasalah
           response=$(curl --fail --silent --show-error --max-time 60 --retry 3 --retry-delay 30 --retry-all-errors "$URL")
